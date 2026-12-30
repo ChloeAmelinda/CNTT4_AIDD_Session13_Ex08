@@ -1,0 +1,41 @@
+﻿=== THU TU 1 (Dung loi ke): Dat lich le 29/03/2027 truoc, lich lap tu 22/03/2027 (3 tuan) sau ===
+
+--- Buoc 1: Anh Minh dat lich le Phong Sen 2027-03-29 09:00-10:00 ---
+HTTP/1.1 201 Created
+content-type: application/json; charset=utf-8
+Date: Wed, 30 Dec 2026 17:08:58 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"ok":true}
+
+--- Buoc 2: Chi Ha dat lich lap Phong Sen tu 2027-03-22 (3 tuan) 09:00-10:00 ---
+HTTP/1.1 201 Created
+content-type: application/json; charset=utf-8
+Date: Wed, 30 Dec 2026 17:08:58 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"ok":true,"createdCount":3,"seriesId":"c6fae1a8-64b0-4313-855c-d530d2f912b9","dates":["2027-03-22","2027-03-29","2027-04-05"]}
+
+--- GET /api/rooms?date=2027-03-29 (Phong Sen bi 2 slot 09:00-10:00 trung nhau) ---
+HTTP/1.1 200 OK
+content-type: application/json; charset=utf-8
+Date: Wed, 30 Dec 2026 17:08:58 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+[{"id":1,"name":"Phòng Sen","capacity":6,"bookedSlots":[{"startTime":"09:00","endTime":"10:00"},{"startTime":"09:00","endTime":"10:00"}]},{"id":2,"name":"Phòng Trúc","capacity":10,"bookedSlots":[]},{"id":3,"name":"Phòng Mai","capacity":20,"bookedSlots":[]}]
+
+--- Chay node scripts/find-overlaps.js ---
+┌─────────┬─────────┬──────────┬────────┬──────────────┬───────────────┬───────────────┐
+│ (index) │ firstId │ secondId │ roomId │ date         │ firstSlot     │ secondSlot    │
+├─────────┼─────────┼──────────┼────────┼──────────────┼───────────────┼───────────────┤
+│ 0       │ 4       │ 6        │ 1      │ '2027-03-29' │ '09:00-10:00' │ '09:00-10:00' │
+└─────────┴─────────┴──────────┴────────┴──────────────┴───────────────┴───────────────┘
+1 overlapping pair(s)
+(node:17500) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

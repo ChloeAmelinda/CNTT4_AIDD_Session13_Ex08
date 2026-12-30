@@ -1,0 +1,248 @@
+﻿
+> test
+> node --test
+
+TAP version 13
+# Subtest: Booking API
+    # Subtest: creates a single booking and reflects it in bookings and room availability
+    ok 1 - creates a single booking and reflects it in bookings and room availability
+      ---
+      duration_ms: 35.3867
+      type: 'test'
+      ...
+    # Subtest: rejects invalid booking payloads with 400
+    ok 2 - rejects invalid booking payloads with 400
+      ---
+      duration_ms: 20.2363
+      type: 'test'
+      ...
+    # Subtest: rejects overlapping bookings in the same room but allows adjacent slots and other rooms
+    ok 3 - rejects overlapping bookings in the same room but allows adjacent slots and other rooms
+      ---
+      duration_ms: 31.2222
+      type: 'test'
+      ...
+    # Subtest: handles weekly recurring bookings and validation
+    ok 4 - handles weekly recurring bookings and validation
+      ---
+      duration_ms: 10.7549
+      type: 'test'
+      ...
+    # Subtest: detects partial conflicts on later weeks in a weekly series and asks before skipping
+    not ok 5 - detects partial conflicts on later weeks in a weekly series and asks before skipping
+      ---
+      duration_ms: 15.6821
+      type: 'test'
+      location: 'C:\\Users\\Thu Trang\\Downloads\\homework-session-13-bank\\ex08\\app\\tests\\booking.api.test.js:218:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        201 !== 409
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 409
+      actual: 201
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///C:/Users/Thu%20Trang/Downloads/homework-session-13-bank/ex08/app/tests/booking.api.test.js:246:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: reports partial conflict (not all-conflict) when only the first week is booked
+    not ok 6 - reports partial conflict (not all-conflict) when only the first week is booked
+      ---
+      duration_ms: 10.6288
+      type: 'test'
+      location: 'C:\\Users\\Thu Trang\\Downloads\\homework-session-13-bank\\ex08\\app\\tests\\booking.api.test.js:274:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        + actual - expected
+        
+        + undefined
+        - true
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///C:/Users/Thu%20Trang/Downloads/homework-session-13-bank/ex08/app/tests/booking.api.test.js:302:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: cancels a booking by status and frees the slot for re-booking
+    ok 7 - cancels a booking by status and frees the slot for re-booking
+      ---
+      duration_ms: 22.7095
+      type: 'test'
+      ...
+    # Subtest: cancels following occurrences in a weekly series
+    ok 8 - cancels following occurrences in a weekly series
+      ---
+      duration_ms: 17.291
+      type: 'test'
+      ...
+    # Subtest: returns 404 when cancelling a non-existent booking
+    ok 9 - returns 404 when cancelling a non-existent booking
+      ---
+      duration_ms: 2.2861
+      type: 'test'
+      ...
+    # Subtest: (1) allows cancelling a booking that starts in the future
+    ok 10 - (1) allows cancelling a booking that starts in the future
+      ---
+      duration_ms: 14.8077
+      type: 'test'
+      ...
+    # Subtest: (2) rejects cancelling a booking that has already started or passed with 409 and Vietnamese message, keeping status booked
+    ok 11 - (2) rejects cancelling a booking that has already started or passed with 409 and Vietnamese message, keeping status booked
+      ---
+      duration_ms: 22.1623
+      type: 'test'
+      ...
+    # Subtest: (3) cancelling following occurrences only cancels unstarted occurrences
+    ok 12 - (3) cancelling following occurrences only cancels unstarted occurrences
+      ---
+      duration_ms: 19.4383
+      type: 'test'
+      ...
+    # Subtest: returns 404 when rescheduling a non-existent booking
+    ok 13 - returns 404 when rescheduling a non-existent booking
+      ---
+      duration_ms: 5.2742
+      type: 'test'
+      ...
+    # Subtest: rejects invalid time ranges when rescheduling with 400
+    ok 14 - rejects invalid time ranges when rescheduling with 400
+      ---
+      duration_ms: 23.0028
+      type: 'test'
+      ...
+    # Subtest: rejects rescheduling a cancelled booking with 409 and keeps original times
+    ok 15 - rejects rescheduling a cancelled booking with 409 and keeps original times
+      ---
+      duration_ms: 21.9201
+      type: 'test'
+      ...
+    # Subtest: rejects rescheduling a past or ongoing booking with 409 and keeps original times
+    ok 16 - rejects rescheduling a past or ongoing booking with 409 and keeps original times
+      ---
+      duration_ms: 32.9363
+      type: 'test'
+      ...
+    1..16
+not ok 1 - Booking API
+  ---
+  duration_ms: 516.0471
+  type: 'suite'
+  location: 'C:\\Users\\Thu Trang\\Downloads\\homework-session-13-bank\\ex08\\app\\tests\\booking.api.test.js:38:1'
+  failureType: 'subtestsFailed'
+  error: '2 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: date helpers
+    # Subtest: formatDateVN converts YYYY-MM-DD to DD/MM/YYYY
+    ok 1 - formatDateVN converts YYYY-MM-DD to DD/MM/YYYY
+      ---
+      duration_ms: 2.74
+      type: 'test'
+      ...
+    # Subtest: formatDateVN handles empty or non-ISO values gracefully
+    ok 2 - formatDateVN handles empty or non-ISO values gracefully
+      ---
+      duration_ms: 0.1722
+      type: 'test'
+      ...
+    # Subtest: addDaysISO adds days across month and year boundaries
+    ok 3 - addDaysISO adds days across month and year boundaries
+      ---
+      duration_ms: 0.9564
+      type: 'test'
+      ...
+    # Subtest: generateWeeklyDates returns weekly ISO dates for the given week count
+    ok 4 - generateWeeklyDates returns weekly ISO dates for the given week count
+      ---
+      duration_ms: 1.0111
+      type: 'test'
+      ...
+    # Subtest: isBookingNotStarted checks future date and same-day start time
+    ok 5 - isBookingNotStarted checks future date and same-day start time
+      ---
+      duration_ms: 0.1882
+      type: 'test'
+      ...
+    # Subtest: isValidTimeRange validates HH:MM format and endTime > startTime
+    ok 6 - isValidTimeRange validates HH:MM format and endTime > startTime
+      ---
+      duration_ms: 0.2082
+      type: 'test'
+      ...
+    # Subtest: reads the current time as Vietnam time on any machine
+    ok 7 - reads the current time as Vietnam time on any machine
+      ---
+      duration_ms: 0.2583
+      type: 'test'
+      ...
+    1..7
+ok 2 - date helpers
+  ---
+  duration_ms: 6.7822
+  type: 'suite'
+  ...
+# Subtest: Booking API safety
+    # Subtest: answers 400 and stays alive on broken JSON
+    ok 1 - answers 400 and stays alive on broken JSON
+      ---
+      duration_ms: 25.2488
+      type: 'test'
+      ...
+    # Subtest: rejects a title made of spaces only
+    ok 2 - rejects a title made of spaces only
+      ---
+      duration_ms: 4.568
+      type: 'test'
+      ...
+    # Subtest: rejects a date that does not exist
+    ok 3 - rejects a date that does not exist
+      ---
+      duration_ms: 4.6084
+      type: 'test'
+      ...
+    # Subtest: rejects a room that does not exist
+    ok 4 - rejects a room that does not exist
+      ---
+      duration_ms: 3.7197
+      type: 'test'
+      ...
+    # Subtest: moves a booking to a free time
+    ok 5 - moves a booking to a free time
+      ---
+      duration_ms: 20.2704
+      type: 'test'
+      ...
+    # Subtest: refuses to move a booking onto another one
+    ok 6 - refuses to move a booking onto another one
+      ---
+      duration_ms: 19.5779
+      type: 'test'
+      ...
+    1..6
+ok 3 - Booking API safety
+  ---
+  duration_ms: 308.5946
+  type: 'suite'
+  ...
+1..3
+# tests 29
+# suites 3
+# pass 27
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 671.396

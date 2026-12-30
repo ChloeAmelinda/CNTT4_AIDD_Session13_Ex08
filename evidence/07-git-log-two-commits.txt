@@ -1,0 +1,30 @@
+﻿ceefef0 fix: check candidateDate for recurring booking overlaps
+ server/index.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+6374e8e test: reproduce recurring booking overlap bug
+ tests/booking.api.test.js | 89 +++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 89 insertions(+)
+3988b3b chore: starting point
+ .gitignore                |    3 +
+ AGENTS.md                 |   14 +
+ docs/incident.md          |    5 +
+ index.html                |   12 +
+ package-lock.json         | 1792 +++++++++++++++++++++++++++++++++++++++++++++
+ package.json              |   23 +
+ scripts/find-overlaps.js  |   16 +
+ server/db.js              |   31 +
+ server/index.js           |  301 ++++++++
+ src/App.jsx               |   51 ++
+ src/BookingForm.jsx       |  243 ++++++
+ src/DateField.jsx         |   31 +
+ src/MyBookingsView.jsx    |  160 ++++
+ src/RoomsView.jsx         |   88 +++
+ src/date.js               |   50 ++
+ src/main.jsx              |    5 +
+ src/styles.css            |  428 +++++++++++
+ tests/booking.api.test.js |  588 +++++++++++++++
+ tests/date.test.js        |   60 ++
+ tests/safety.api.test.js  |   59 ++
+ tests/server-helper.js    |   56 ++
+ vite.config.js            |    4 +
+ 22 files changed, 4020 insertions(+)

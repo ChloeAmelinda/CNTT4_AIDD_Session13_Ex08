@@ -1,0 +1,30 @@
+﻿=== THU TU 2 (Doi thu tu): Dat lich lap tu 22/03/2027 (3 tuan) truoc, lich le 29/03/2027 sau ===
+
+--- Buoc 1: Chi Ha dat lich lap Phong Sen tu 2027-03-22 (3 tuan) 09:00-10:00 ---
+HTTP/1.1 201 Created
+content-type: application/json; charset=utf-8
+Date: Wed, 30 Dec 2026 17:09:00 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"ok":true,"createdCount":3,"seriesId":"1bc682f4-b9f1-42a4-b959-6d471f05201f","dates":["2027-03-22","2027-03-29","2027-04-05"]}
+
+--- Buoc 2: Anh Minh dat lich le Phong Sen 2027-03-29 09:00-10:00 ---
+HTTP/1.1 409 Conflict
+content-type: application/json; charset=utf-8
+Date: Wed, 30 Dec 2026 17:09:00 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"Phòng đã có người đặt trong giờ này"}
+
+--- Chay node scripts/find-overlaps.js (tren DB thu tu 2) ---
+┌─────────┐
+│ (index) │
+├─────────┤
+└─────────┘
+0 overlapping pair(s)
+(node:2508) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)

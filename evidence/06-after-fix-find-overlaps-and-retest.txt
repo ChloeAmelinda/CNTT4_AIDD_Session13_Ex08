@@ -1,0 +1,39 @@
+﻿=== 1. Chay lai node scripts/find-overlaps.js tren DB cu (sau khi sua code) ===
+┌─────────┬─────────┬──────────┬────────┬──────────────┬───────────────┬───────────────┐
+│ (index) │ firstId │ secondId │ roomId │ date         │ firstSlot     │ secondSlot    │
+├─────────┼─────────┼──────────┼────────┼──────────────┼───────────────┼───────────────┤
+│ 0       │ 4       │ 6        │ 1      │ '2027-03-29' │ '09:00-10:00' │ '09:00-10:00' │
+└─────────┴─────────┴──────────┴────────┴──────────────┴───────────────┴───────────────┘
+1 overlapping pair(s)
+(node:20880) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+=== 2. Thu lai kich ban trung tuan 2 tren ngay moi (2027-04-19 & lap tu 2027-04-12) sau khi sua ===
+HTTP/1.1 201 Created
+content-type: application/json; charset=utf-8
+Date: Wed, 30 Dec 2026 17:09:58 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"ok":true}
+
+--- Dat lich lap tu 2027-04-12 (3 tuan, skipConflicts=false) -> phai tra 409 partialConflict ---
+HTTP/1.1 409 Conflict
+content-type: application/json; charset=utf-8
+Date: Wed, 30 Dec 2026 17:09:58 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"Một số tuần đã có lịch đặt","partialConflict":true,"conflictDates":["2027-04-19"],"availableDates":["2027-04-12","2027-04-26"]}
+
+=== 3. Chay lai node scripts/find-overlaps.js (khong phat sinh cap trung moi; cap trung cu van duoc giu nguyen) ===
+┌─────────┬─────────┬──────────┬────────┬──────────────┬───────────────┬───────────────┐
+│ (index) │ firstId │ secondId │ roomId │ date         │ firstSlot     │ secondSlot    │
+├─────────┼─────────┼──────────┼────────┼──────────────┼───────────────┼───────────────┤
+│ 0       │ 4       │ 6        │ 1      │ '2027-03-29' │ '09:00-10:00' │ '09:00-10:00' │
+└─────────┴─────────┴──────────┴────────┴──────────────┴───────────────┴───────────────┘
+1 overlapping pair(s)
+(node:23660) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
